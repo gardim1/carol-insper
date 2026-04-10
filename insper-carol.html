@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6C3CE1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Insper Carol">
+<link rel="manifest" href="manifest.json">
+<title>Insper — Caroline</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --pri:#6C3CE1;--pri2:#5227CC;--pri3:#3D1A99;
+  --acc:#FF6B6B;--acc2:#FF8E53;
+  --green:#10B981;--green2:#059669;
+  --gold:#F59E0B;--gold2:#D97706;
+  --pink:#EC4899;--pink2:#DB2777;
+  --cyan:#06B6D4;
+  --bg:#0F0F1A;--bg2:#1A1A2E;--bg3:#252540;
+  --card:#1E1E35;--card2:#2A2A45;
+  --text:#F1F1F6;--text2:#9CA3C0;--text3:#6B7199;
+  --border:#2E2E4A;--border2:#3D3D5C;
+  --radius:18px;--rs:14px;
+  --sb:env(safe-area-inset-bottom,0px);
+  --shadow:0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 8px 24px rgba(0,0,0,.4);
+  --glow:0 0 20px rgba(108,60,225,.3);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-bottom:calc(82px + var(--sb));-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:300px;background:radial-gradient(ellipse at 50% 0%,rgba(108,60,225,.15) 0%,transparent 70%);pointer-events:none;z-index:0}
+
+/* Bottom Nav */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,15,26,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:var(--sb)}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 6px;font-size:9.5px;font-weight:500;color:var(--text3);border:none;background:transparent;cursor:pointer;gap:3px;transition:all .2s;position:relative}
+.nb.a{color:var(--pri);font-weight:600}
+.nb.a::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;background:var(--pri);border-radius:0 0 3px 3px}
+.nb svg{width:20px;height:20px}
+
+/* Pages */
+.pg{display:none;padding:16px 16px 20px;max-width:480px;margin:0 auto;position:relative;z-index:1}
+.pg.a{display:block}
+
+/* Hero card */
+.hero{background:linear-gradient(135deg,#6C3CE1 0%,#5227CC 40%,#3D1A99 80%,#2D1270 100%);border-radius:var(--radius);padding:22px 20px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(108,60,225,.35)}
+.hero::before{content:'';position:absolute;top:-80px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-50px;left:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(236,72,153,.15) 0%,transparent 70%);border-radius:50%}
+.hero *{position:relative;z-index:1}
+.hn{font-size:18px;font-weight:700;margin-bottom:2px}
+.hs{font-size:13px;opacity:.85;margin-bottom:14px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cb{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 6px;text-align:center;backdrop-filter:blur(8px)}
+.cn{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cl{font-size:10px;opacity:.7;margin-top:2px}
+
+/* XP Bar */
+.xp-wrap{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;border:1px solid var(--border)}
+.xp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.xp-lvl{display:flex;align-items:center;gap:8px}
+.xp-badge{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.xp-info{font-size:13px;font-weight:600}
+.xp-info small{display:block;font-size:11px;color:var(--text2);font-weight:500}
+.xp-pts{font-size:13px;color:var(--gold);font-weight:700}
+.xp-bar{height:8px;background:var(--bg3);border-radius:8px;overflow:hidden}
+.xp-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--acc2));transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* Streak */
+.streak-card{background:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%);border-radius:var(--rs);padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px;box-shadow:0 4px 16px rgba(255,107,107,.2)}
+.streak-fire{font-size:28px}
+.streak-info{flex:1}
+.streak-num{font-size:20px;font-weight:800;color:#fff}
+.streak-lbl{font-size:11px;color:rgba(255,255,255,.8)}
+
+/* Motivational */
+.mv{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;font-size:13.5px;color:var(--text2);text-align:center;margin-bottom:14px;line-height:1.5;font-weight:500}
+
+/* Date Nav */
+.dn{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.dn button{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;color:var(--text);transition:all .15s}
+.dn button:active{transform:scale(.93);background:var(--card2)}
+.dl{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--text)}
+.tc{background:var(--pri);color:#fff;font-size:11px;padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-weight:600;box-shadow:0 2px 8px rgba(108,60,225,.3)}
+
+/* Subject cards */
+.cd{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ct{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.sj{border-radius:var(--rs);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);transition:all .2s}
+.sj.o{box-shadow:var(--shadow-md);border-color:var(--border2)}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;user-select:none}
+.sl{display:flex;align-items:center;gap:10px}
+.sd{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sn{font-size:14px;font-weight:600}
+.sp{font-size:12px;color:var(--text2)}
+.sv{font-size:12px;color:var(--text3);transition:transform .2s}
+.sj.o .sv{transform:rotate(180deg)}
+.sb2{display:none;padding:0 14px 12px;border-top:1px solid var(--border)}
+.sj.o .sb2{display:block}
+.hb{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.hb:last-child{border-bottom:none}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s cubic-bezier(.4,0,.2,1);margin-top:1px}
+.ck.on{border-color:var(--green);background:var(--green);transform:scale(1.05);box-shadow:0 2px 8px rgba(16,185,129,.3)}
+.ck.on::after{content:'';width:11px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px);display:block}
+.ht{font-size:13px;line-height:1.5;color:var(--text)}
+.ht.d{text-decoration:line-through;color:var(--text3)}
+.pw{height:6px;background:var(--bg3);border-radius:6px;margin-top:10px;overflow:hidden}
+.pb{height:100%;border-radius:6px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.tt2{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+
+/* Quiz page */
+.mt{display:flex;gap:8px;margin-bottom:16px}
+.mtb{flex:1;padding:12px 8px;border-radius:var(--rs);border:2px solid var(--border);text-align:center;cursor:pointer;font-size:13px;font-weight:600;background:var(--card);color:var(--text2);transition:all .15s}
+.mtb.a{border-color:var(--pri);background:rgba(108,60,225,.15);color:var(--pri)}
+.di{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:var(--rs);margin-bottom:8px;cursor:pointer;background:var(--card);transition:all .2s;box-shadow:var(--shadow)}
+.di:active{transform:scale(.98);box-shadow:none}
+.dil{display:flex;align-items:center;gap:10px}
+.dic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.din{font-size:14px;font-weight:600}
+.dct{font-size:12px;color:var(--text2)}
+.tpc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tp{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .2s;color:var(--text2)}
+.tp.s{border-color:var(--pri);background:rgba(108,60,225,.15);color:var(--pri);box-shadow:0 2px 6px rgba(108,60,225,.15)}
+
+/* Quiz overlay */
+.qo{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.qc{background:var(--card);border-radius:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.4);border:1px solid var(--border)}
+.qx{position:absolute;top:12px;right:14px;font-size:24px;cursor:pointer;color:var(--text3);border:none;background:none;z-index:5}
+.qq{font-size:15px;line-height:1.6;margin:8px 0 16px;font-weight:500;color:var(--text)}
+.qop{display:block;width:100%;text-align:left;padding:13px 16px;border:2px solid var(--border);border-radius:var(--rs);margin-bottom:8px;font-size:14px;cursor:pointer;background:var(--card2);transition:all .2s;line-height:1.5;color:var(--text)}
+.qop:active{transform:scale(.97)}
+.qop.ok{border-color:var(--green);background:rgba(16,185,129,.15);color:var(--green)}
+.qop.er{border-color:var(--acc);background:rgba(255,107,107,.1);color:var(--acc)}
+.qop.rv{border-color:var(--green);background:rgba(16,185,129,.1);color:var(--green)}
+.qe{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:var(--rs);padding:12px;font-size:13px;line-height:1.6;margin-top:12px;display:none;color:var(--green)}
+.qb{display:block;width:100%;padding:15px;border-radius:var(--rs);border:none;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px;transition:all .2s}
+.qb:active{transform:scale(.97)}
+.qb.pr{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 16px rgba(108,60,225,.35)}
+.qb.sc2{background:var(--bg3);color:var(--text)}
+.qp{display:flex;gap:3px;margin-bottom:16px}
+.qp .dt{flex:1;height:4px;border-radius:2px;background:var(--bg3)}
+.qp .dt.gd{background:var(--green)}
+.qp .dt.bd{background:var(--acc)}
+.qp .dt.cu{background:var(--pri)}
+
+/* Flashcard */
+.fc{perspective:1000px;width:100%;height:270px;margin:12px 0;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.fc.fl .fi{transform:rotateY(180deg)}
+.ff{position:absolute;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-size:17px;line-height:1.6}
+.ffr{background:linear-gradient(145deg,var(--pri) 0%,var(--pri2) 50%,var(--pri3) 100%);color:#fff;font-weight:600;box-shadow:0 8px 30px rgba(108,60,225,.4)}
+.fbk{background:var(--card2);border:2.5px solid var(--pri);color:var(--text);transform:rotateY(180deg);font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.fbs{display:flex;gap:10px;margin-top:14px}
+.fbs button{flex:1;padding:15px 8px;border-radius:var(--rs);border:none;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s}
+.fbs button:active{transform:scale(.96)}
+.fbs .fw{background:rgba(255,107,107,.15);color:var(--acc);border:1px solid rgba(255,107,107,.3)}
+.fbs .fr{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.fcn{text-align:center;font-size:13px;color:var(--text2);margin-bottom:8px}
+
+/* Result circle */
+.rc{width:130px;height:130px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:24px auto;font-size:38px;font-weight:700;border:6px solid}
+.rc.g{border-color:var(--green);color:var(--green);box-shadow:0 0 30px rgba(16,185,129,.3)}
+.rc.y{border-color:var(--gold);color:var(--gold);box-shadow:0 0 30px rgba(245,158,11,.3)}
+.rc.r{border-color:var(--acc);color:var(--acc);box-shadow:0 0 30px rgba(255,107,107,.3)}
+.rc small{font-size:12px;font-weight:500;color:var(--text2)}
+
+/* Plan page */
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+.wd{border-radius:8px;padding:6px 2px;text-align:center;font-size:10px;border:1.5px solid transparent;transition:all .2s}
+.wd .wn{font-size:18px;font-weight:700;line-height:1}
+.wd .wl{font-size:9px;margin-top:2px;opacity:.8}
+.wd.st2{background:rgba(108,60,225,.15);color:var(--pri)}
+.wd.dn2{background:rgba(16,185,129,.15);color:var(--green)}
+.wd.rs{background:var(--bg3);color:var(--text3)}
+.wd.td{border-color:var(--pri);box-shadow:var(--glow)}
+.wd.ex{background:rgba(245,158,11,.15);color:var(--gold)}
+.pdy{border-radius:var(--rs);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;background:var(--card)}
+.phd{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.pnm{width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pdt{font-size:13px;font-weight:600}
+.pm{font-size:11px;color:var(--text2);margin-top:1px}
+.pbd{display:none;padding:12px 14px;border-top:1px solid var(--border);background:var(--bg2)}
+.pdy.o .pbd{display:block}
+.pi{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px}
+.pdd{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* Progress page */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.sta{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:16px;text-align:center;box-shadow:var(--shadow)}
+.stN{font-size:30px;font-weight:700;color:var(--pri)}
+.stL{font-size:11px;color:var(--text2);margin-top:2px}
+.cw{position:relative;width:100%;height:200px}
+.ss{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.ss:last-child{border-bottom:none}
+
+/* Content page */
+.tip{display:flex;gap:10px;padding:10px;border-radius:var(--rs);margin-bottom:8px;align-items:flex-start}
+.ti{font-size:18px;flex-shrink:0;width:24px;text-align:center}
+.tx{font-size:13px;line-height:1.5;color:var(--text)}
+.tip.bl{background:rgba(108,60,225,.1);border:1px solid rgba(108,60,225,.2)}
+.tip.gr{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2)}
+.tip.am{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)}
+.acc{border:1px solid var(--border);border-radius:var(--rs);margin-bottom:8px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);transition:all .2s}
+.acc.o{box-shadow:var(--shadow-md);border-color:var(--border2)}
+.ach{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--text)}
+.acb{display:none;padding:0 14px 14px;font-size:13px;line-height:1.6;border-top:1px solid var(--border);color:var(--text2)}
+.acc.o .acb{display:block}
+.acv{font-size:11px;color:var(--text3);transition:transform .2s}
+.acc.o .acv{transform:rotate(180deg)}
+.it{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px}
+.ih{background:rgba(255,107,107,.15);color:var(--acc)}.im{background:rgba(245,158,11,.15);color:var(--gold)}.il{background:rgba(16,185,129,.15);color:var(--green)}
+.lb{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pri);text-decoration:none;padding:4px 10px;border:1px solid rgba(108,60,225,.3);border-radius:8px;margin:3px 4px 3px 0;background:rgba(108,60,225,.1)}
+.lb:active{background:rgba(108,60,225,.2)}
+.srb{font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600;margin-left:6px}
+.srn{background:rgba(108,60,225,.15);color:var(--pri)}
+.srr{background:rgba(245,158,11,.15);color:var(--gold)}
+.srm{background:rgba(16,185,129,.15);color:var(--green)}
+
+/* Animations */
+@keyframes popIn{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+@keyframes xpGain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-40px);opacity:0}}
+.xp-float{position:fixed;z-index:300;font-size:18px;font-weight:800;color:var(--gold);pointer-events:none;animation:xpGain .8s ease-out forwards}
+.pop-in{animation:popIn .3s cubic-bezier(.4,0,.2,1)}
+.level-up{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
+.level-up-card{background:linear-gradient(135deg,var(--gold),var(--acc2));border-radius:24px;padding:32px;text-align:center;color:#fff;animation:popIn .4s;max-width:300px}
+
+/* Toast */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--card2);color:var(--text);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;z-index:250;box-shadow:var(--shadow-md);border:1px solid var(--border2);animation:popIn .3s;white-space:nowrap}
+
+/* Persistence notice */
+.persist-note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:var(--rs);padding:10px 14px;font-size:11px;color:var(--gold);margin-bottom:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="pg a" id="p-home">
+<div class="hero">
+  <div class="hn">Caroline Romana C. Camargo</div>
+  <div class="hs">Administracao — Insper | Prova 7 jun 2026 | 13h</div>
+  <div class="cg">
+    <div class="cb"><div class="cn" id="cd-d">--</div><div class="cl">dias</div></div>
+    <div class="cb"><div class="cn" id="cd-h">--</div><div class="cl">horas</div></div>
+    <div class="cb"><div class="cn" id="cd-m">--</div><div class="cl">min</div></div>
+  </div>
+</div>
+<div class="xp-wrap" id="xpCard"></div>
+<div class="streak-card" id="streakCard" style="display:none"></div>
+<div class="mv" id="mv"></div>
+<div class="dn"><button onclick="chD(-1)">&#8592;</button><span class="dl" id="dlb"></span><button class="tc" onclick="goT()">hoje</button><button onclick="chD(1)">&#8594;</button></div>
+<div id="sc"></div>
+</div>
+
+<div class="pg" id="p-quiz">
+  <div class="mt">
+    <div class="mtb a" id="mq" onclick="sQM('q')">Questoes</div>
+    <div class="mtb" id="mf" onclick="sQM('f')">Flashcards</div>
+  </div>
+  <div id="qmc"></div>
+</div>
+
+<div class="pg" id="p-plan">
+  <div class="cd" style="margin-bottom:14px">
+    <div class="ct">Calendario de estudos</div>
+    <div class="wg" id="wgr"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--text2)">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:rgba(108,60,225,.15);border:1px solid rgba(108,60,225,.3);display:inline-block"></span>Estudo</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);display:inline-block"></span>Feito</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:var(--bg3);border:1px solid var(--border);display:inline-block"></span>Descanso</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);display:inline-block"></span>Prova</span>
+    </div>
+  </div>
+  <div id="pl"></div>
+</div>
+
+<div class="pg" id="p-prog">
+  <div class="sg" id="stg"></div>
+  <div class="cd" style="margin-bottom:12px"><div class="ct">Evolucao — 2 semanas</div><div class="cw"><canvas id="pC"></canvas></div></div>
+  <div class="cd" id="qsc"></div>
+  <div class="cd"><div class="ct">Sequencia por materia</div><div id="sk"></div></div>
+</div>
+
+<div class="pg" id="p-cont">
+  <div class="cd">
+    <div class="ct">O que cai — Adm. Insper</div>
+    <div class="tip bl"><span class="ti">&#128208;</span><div class="tx"><strong>Matematica (50%)</strong> — Funcoes, probabilidade, geometria contextualizadas.</div></div>
+    <div class="tip gr"><span class="ti">&#128214;</span><div class="tx"><strong>Linguagens (25%)</strong> — Interpretacao, gramatica, figuras, literatura.</div></div>
+    <div class="tip am"><span class="ti">&#127758;</span><div class="tx"><strong>Humanas (25%)</strong> — Brasil Republica, geopolitica, sociologia, filosofia.</div></div>
+    <div class="tip" style="background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2)"><span class="ti">&#9997;&#65039;</span><div class="tx"><strong>Redacao (25% nota)</strong> — Dissertativa-argumentativa com repertorio.</div></div>
+  </div>
+  <div class="persist-note">Os seus dados ficam salvos no navegador (localStorage). Enquanto nao limpar os dados do Safari, tudo fica salvo! Para garantia extra, nao use navegacao anonima.</div>
+  <div id="cL"></div>
+  <div id="rT"></div>
+</div>
+
+<div id="qov" style="display:none"></div>
+<div id="lvlUp" style="display:none"></div>
+
+<nav class="bnav">
+<button class="nb a" id="n-home" onclick="sP('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Hoje</button>
+<button class="nb" id="n-quiz" onclick="sP('quiz')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Treino</button>
+<button class="nb" id="n-plan" onclick="sP('plan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Plano</button>
+<button class="nb" id="n-prog" onclick="sP('prog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Progresso</button>
+<button class="nb" id="n-cont" onclick="sP('cont')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Conteudo</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+'use strict';
+const ED=new Date('2026-06-07T13:00:00-03:00');
+const SB=[{id:'mat',n:'Matematica',c:'#6C3CE1',w:'Peso 50%',emoji:'\u{1F4D0}'},{id:'lin',n:'Linguagens & Lit.',c:'#10B981',w:'Peso 25%',emoji:'\u{1F4D6}'},{id:'hum',n:'Ciencias Humanas',c:'#EC4899',w:'Peso 25%',emoji:'\u{1F30D}'},{id:'red',n:'Redacao',c:'#F59E0B',w:'Peso 25% nota',emoji:'\u{270D}\u{FE0F}'}];
+
+const CT={mat:[{n:'Geometria plana e espacial',i:'alto',f:'~9%',l:[{u:'https://brasilescola.uol.com.br/matematica/geometria-plana.htm',t:'Brasil Escola'}]},{n:'Razoes e porcentagem',i:'alto',f:'~8,7%',l:[{u:'https://mundoeducacao.uol.com.br/matematica/razao-proporcao.htm',t:'Mundo Educacao'}]},{n:'Funcoes (afim, quadratica, exp, log)',i:'alto',f:'~8%',l:[{u:'https://pt.khanacademy.org/math/algebra-home/alg-functions',t:'Khan Academy'}]},{n:'Juros simples e compostos',i:'alto',f:'~6%',l:[{u:'https://brasilescola.uol.com.br/matematica/juros-simples.htm',t:'Brasil Escola'}]},{n:'Combinatoria e probabilidade',i:'medio',f:'~8%',l:[{u:'https://www.todamateria.com.br/analise-combinatoria/',t:'Toda Materia'}]},{n:'Progressoes PA e PG',i:'medio',f:'~5%',l:[]},{n:'Trigonometria',i:'medio',f:'~4%',l:[{u:'https://brasilescola.uol.com.br/matematica/trigonometria-no-triangulo-retangulo.htm',t:'Brasil Escola'}]},{n:'Matrizes e sistemas',i:'medio',f:'~3%',l:[]}],
+lin:[{n:'Interpretacao de textos',i:'alto',f:'~35%',l:[{u:'https://brasilescola.uol.com.br/redacao/a-interpretacao-textual.htm',t:'Brasil Escola'}]},{n:'Gramatica e sintaxe',i:'alto',f:'~25%',l:[{u:'https://mundoeducacao.uol.com.br/gramatica/crase.htm',t:'Mundo Educacao'}]},{n:'Figuras de linguagem',i:'alto',f:'~15%',l:[]},{n:'Literatura brasileira',i:'medio',f:'~15%',l:[{u:'https://brasilescola.uol.com.br/literatura/modernismo.htm',t:'Brasil Escola'}]},{n:'Variacao linguistica',i:'baixo',f:'~5%',l:[]}],
+hum:[{n:'Historia do Brasil (1930-atual)',i:'alto',f:'~25%',l:[{u:'https://brasilescola.uol.com.br/historiab/era-vargas.htm',t:'Brasil Escola'}]},{n:'Geopolitica e globalizacao',i:'alto',f:'~25%',l:[{u:'https://brasilescola.uol.com.br/geografia/brics.htm',t:'Brasil Escola'}]},{n:'Sociologia (Durkheim, Weber, Marx)',i:'medio',f:'~20%',l:[{u:'https://brasilescola.uol.com.br/sociologia/durkheim.htm',t:'Brasil Escola'}]},{n:'Filosofia politica',i:'medio',f:'~15%',l:[]},{n:'Meio ambiente',i:'alto',f:'~15%',l:[{u:'https://brasilescola.uol.com.br/geografia/desenvolvimento-sustentavel.htm',t:'Brasil Escola'}]}],
+red:[{n:'Estrutura dissertativa',i:'alto',f:'Obrigatorio',l:[{u:'https://brasilescola.uol.com.br/redacao/redacao-dissertativa-argumentativa.htm',t:'Brasil Escola'}]},{n:'Coesao e conectivos',i:'alto',f:'Essencial',l:[]},{n:'Repertorio sociocultural',i:'alto',f:'Essencial',l:[]},{n:'Norma culta',i:'medio',f:'Avaliado',l:[]}]};
+
+const QS={mat:[
+{q:'Triangulo PQR area 60 km\u00B2, PR=10 km, Q 1200 km\u00B2. Populacao de Q:',o:['15 000','24 000','30 000','36 000','40 000'],a:3,e:'h=12, dens=30, 30\u00D71200=36000.',t:'Geometria',y:2019},
+{q:'Campo 90m\u00D7120m desmatado/min na Amazonia. Em 24h:',o:['15,5 km\u00B2','15 500 km\u00B2','930 km\u00B2','6 500 km\u00B2','6,5 km\u00B2'],a:0,e:'10800\u00D71440=15 552 000 m\u00B2\u224815,5 km\u00B2.',t:'Geometria',y:2020},
+{q:'Brasil 145 mil t plastico=1,28% total. Total gerado:',o:['1,1-1,2 bi t','111-112 mi t','11-12 mi t','1,1-1,2 mi t','11-12 bi t'],a:2,e:'145000/0,0128\u224811,3 mi t.',t:'Geometria',y:2020},
+{q:'72 000 ha cafe (30 sac/ha). 40% vira 100 sac/ha. Media:',o:['50','65','55','40','58'],a:4,e:'4 176 000/72 000=58.',t:'Razoes',y:2020},
+{q:'Triangulo lados 3,4,5. Area:',o:['6','7,5','10','12','8'],a:0,e:'Retangulo: (3\u00D74)/2=6.',t:'Geometria'},
+{q:'Cilindro r=3, h=10. Volume:',o:['90\u03C0','30\u03C0','60\u03C0','120\u03C0','45\u03C0'],a:0,e:'\u03C0\u00B79\u00D710=90\u03C0.',t:'Geometria'},
+{q:'13 apos/idade:4 invalidez:37 tempo. 144 000 invalidez. Total:',o:['1 500 000','1 760 000','1 872 000','2 304 000','2 592 000'],a:2,e:'Bloco=36000. 54\u00D736000\u22481 872 000.',t:'Razoes',y:2019},
+{q:'Texteis 35%+pneus 28%+pessoal 2% sobre 100t:',o:['50 t','55 t','60 t','65 t','70 t'],a:3,e:'35+28+2=65t.',t:'Razoes',y:2020},
+{q:'R$200 +15% depois -10%. Preco final:',o:['R$ 207','R$ 203','R$ 210','R$ 205','R$ 198'],a:0,e:'200\u00D71,15=230. 230\u00D70,9=207.',t:'Razoes'},
+{q:'Startup: R$8 fixo + R$2,50/km. Custo 12 km:',o:['R$ 30','R$ 34','R$ 36','R$ 38','R$ 40'],a:3,e:'C(12)=8+30=38.',t:'Funcoes'},
+{q:'L(x)=\u2212x\u00B2+10x\u22129. Maximo em x=',o:['3','4','5','6','9'],a:2,e:'xv=10/2=5.',t:'Funcoes'},
+{q:'Bacterias dobram/3h. 200 inicio, 9h:',o:['800','1000','1200','1600','2000'],a:3,e:'200\u00D72\u00B3=1600.',t:'Funcoes'},
+{q:'log\u2081\u2080(x)=3. x=',o:['30','100','300','1 000','10 000'],a:3,e:'10\u00B3=1000.',t:'Funcoes'},
+{q:'Vertice y=x\u00B2\u22126x+5:',o:['(3,\u22124)','(\u22123,4)','(3,4)','(6,5)','(\u22123,\u22124)'],a:0,e:'xv=3, yv=\u22124.',t:'Funcoes'},
+{q:'f(x)=2^x\u22128 zero em x=',o:['2','3','4','8','1'],a:1,e:'2\u00B3=8\u2192x=3.',t:'Funcoes'},
+{q:'R$2000 JS 3%/mes 5 meses. Montante:',o:['2 150','2 200','2 300','2 350','2 400'],a:2,e:'J=300. M=2300.',t:'Juros'},
+{q:'R$1500 JC 10%/mes 2 meses:',o:['1 650','1 800','1 815','1 830','1 900'],a:2,e:'1500\u00D71,21=1815.',t:'Juros'},
+{q:'R$800 a vista ou 4\u00D7R$220. Total prazo:',o:['820','840','860','880','900'],a:3,e:'4\u00D7220=880.',t:'Juros'},
+{q:'R$10000 10% a.a. 2 anos compostos:',o:['12 000','12 100','11 000','12 200','11 100'],a:1,e:'10000\u00D71,21=12100.',t:'Juros'},
+{q:'H 50% atingir 85a, M 50% atingir 90a. Ambos:',o:['20%','25%','60%','55%','35%'],a:1,e:'0,5\u00D70,5=25%.',t:'Probabilidade',y:2019},
+{q:'Senha: 3 letras dist + 2 alg dist:',o:['468 000','585 000','1 404 000','1 560 000','2 340 000'],a:2,e:'26\u00D725\u00D724\u00D710\u00D79=1 404 000.',t:'Probabilidade'},
+{q:'Comissao de 2 entre 6:',o:['10','12','15','18','30'],a:2,e:'C(6,2)=15.',t:'Probabilidade'},
+{q:'3 moedas. P(2 caras):',o:['1/8','1/4','3/8','1/2','5/8'],a:2,e:'3 de 8.',t:'Probabilidade'},
+{q:'2 dados. P(soma=7):',o:['1/6','1/12','5/36','7/36','1/9'],a:0,e:'6/36=1/6.',t:'Probabilidade'},
+{q:'PA a\u2081=7, r=3. a\u2081\u2080:',o:['31','32','34','35','37'],a:2,e:'7+9\u00D73=34.',t:'PA/PG'},
+{q:'Soma 5 primeiros PA (2,5,8...):',o:['30','35','40','45','50'],a:2,e:'2+5+8+11+14=40.',t:'PA/PG'},
+{q:'PA a\u2081=3, r=4. a\u2082\u2080:',o:['79','80','83','76','84'],a:0,e:'3+19\u00D74=79.',t:'PA/PG'},
+{q:'PG a\u2081=2, q=4. a\u2085:',o:['128','256','512','1024','64'],a:2,e:'a\u2085=2\u00D74\u2074=2\u00D7256=512.',t:'PA/PG'},
+{q:'sen 30\u00B0:',o:['1/4','1/3','1/2','\u221A2/2','\u221A3/2'],a:2,e:'1/2.',t:'Trigonometria'},
+{q:'Observador 20m, angulo 45\u00B0. Altura:',o:['10 m','15 m','20 m','25 m','40 m'],a:2,e:'tg45=1\u2192h=20.',t:'Trigonometria'},
+{q:'Lados 6,8 angulo 60\u00B0. Lei cossenos, lado oposto:',o:['2','4','\u221A52','\u221A76','10'],a:2,e:'a\u00B2=36+64\u221248=52.',t:'Trigonometria'},
+{q:'Sistema x+y=7, x\u2212y=1:',o:['(3,4)','(4,3)','(5,2)','(2,5)','(6,1)'],a:1,e:'x=4,y=3.',t:'Matrizes'},
+{q:'I\u2082\u00D7A=',o:['Nula','Transposta','Inversa','A','det(A)'],a:3,e:'I\u00B7A=A.',t:'Matrizes'},
+],
+lin:[
+{q:'Silvio Meira: por que nem todos conectados?',o:['Tech rompe utopias','Mundo homogeneo','Renda e escolaridade heterogeneas','Maioria desconfia','Adocao rapida'],a:2,e:'Renda e escolaridade impedem universalizacao.',t:'Interpretacao',y:2019},
+{q:'WhatsApp p/ estudar filosofia. Valor educacional:',o:['Entretenimento','Substituir aulas','Cultura sem prof','Aprendizagem colaborativa','Arquivos digitais'],a:3,e:'Colaboracao entre estudantes.',t:'Interpretacao',y:2019},
+{q:'Texto jornalistico com dados + critica final. Efeito:',o:['Resume','Ironia','Reforca ponto critico','Abandona tese','Contradiz dados'],a:2,e:'Reforca perspectiva argumentativa.',t:'Interpretacao'},
+{q:'Informacao que exige inferencia:',o:['Redundante','Implicita','Incoerente','Literal','Denotativa'],a:1,e:'Implicita: nao expressa diretamente.',t:'Interpretacao'},
+{q:'Exemplos e dados em artigo de opiniao servem para:',o:['Eliminar subjetividade','Substituir tese','Ornamentar','Sustentar argumentacao','Criar humor'],a:3,e:'Sustentam argumentos.',t:'Interpretacao'},
+{q:'Mafalda: carro tech sem cambio. Figura:',o:['Hiperbole','Metafora','Sinestesia','Paradoxo','Pleonasmo'],a:3,e:'Paradoxo: contradicao.',t:'Gramatica',y:2020},
+{q:'"Li Machado no fds." Figura:',o:['Metafora','Ironia','Prosopopeia','Metonimia','Hiperbole'],a:3,e:'Autor pela obra.',t:'Gramatica'},
+{q:'"Morrendo de fome." Figura:',o:['Eufemismo','Ironia','Hiperbole','Catacrese','Antitese'],a:2,e:'Exagero intencional.',t:'Gramatica'},
+{q:'"Vento sussurrava." Figura:',o:['Prosopopeia','Metonimia','Gradacao','Pleonasmo','Elipse'],a:0,e:'Acao humana ao vento.',t:'Gramatica'},
+{q:'Crase correta:',o:['Vou a pe','Entreguei a diretora','Cheguei a uma','Refiro-me a ela','Fui a Curitiba'],a:1,e:'"a diretora": subst. feminino.',t:'Gramatica'},
+{q:'Concordancia correta:',o:['Houveram duvidas','Fazem 2 anos','Existe problemas','Ha possibilidades','Devem haver erros'],a:3,e:'Haver=existir e impessoal.',t:'Gramatica'},
+{q:'Colocacao pronominal:',o:['Me diga','Nunca diga-me','Nao me diga','Quem avisou-me','Ja contou-me'],a:2,e:'Apos negacao \u2192 proclise.',t:'Gramatica'},
+{q:'Inovacao de Machado em Memorias Postumas:',o:['Em verso','Narrador defunto','Na Africa','Naturalismo','Sem ironia'],a:1,e:'Defunto autor.',t:'Literatura'},
+{q:'Guimaraes Rosa e conhecido por:',o:['Concreta','Regionalista c/ invencao','Absurdo','Cronicas','Parnasiana'],a:1,e:'Reinventou linguagem.',t:'Literatura'},
+{q:'Os Sertoes e do:',o:['Romantismo','Modernismo','Pre-modernismo','Parnasianismo','Simbolismo'],a:2,e:'1902, Pre-modernismo.',t:'Literatura'},
+{q:'Lima Barreto:',o:['Parnasiana','Critica social periferia','Ufanismo','Simbolista','Europeus'],a:1,e:'Periferia carioca.',t:'Literatura'},
+],
+hum:[
+{q:'Estado Novo (1937-45):',o:['Federalismo','Centralizacao politica','Fim propaganda','Liberdade partidaria','Monarquia'],a:1,e:'Vargas centralizou, CLT, DIP.',t:'Historia'},
+{q:'AI-5 de 1968:',o:['Abertura','Liberdades','Endurecimento militar','Eleicoes diretas','Fim censura'],a:2,e:'Fechou Congresso, censura.',t:'Historia'},
+{q:'Guerra Fria:',o:['Conflito direto','Bipolaridade ideologica','Alianca','Dominio europeu','Fim guerras'],a:1,e:'Capitalismo vs socialismo.',t:'Geopolitica'},
+{q:'Rev. Russa 1917 derrubou:',o:['Czarismo','Monarquia inglesa','Austria-Hungria','Maoismo','Capitalismo'],a:0,e:'Bolcheviques x czar.',t:'Historia'},
+{q:'Rev. Cubana 1959:',o:['Allende','Mao','Che sozinho','Fidel Castro','Stalin'],a:3,e:'Fidel derrubou Batista.',t:'Historia'},
+{q:'Plano Marshall 1947:',o:['Reconstruir Europa Oc.','Financiar URSS','Criar ONU','Unificar Alemanha','Descolonizar Africa'],a:0,e:'Ajuda americana pos-guerra.',t:'Historia'},
+{q:'Principal fonte microplasticos:',o:['Cuidado pessoal','Pneus','Restos','Texteis sinteticos','Aglomerados'],a:3,e:'35%.',t:'Geopolitica',y:2020},
+{q:'BRICS:',o:['BR,RU,Irlanda,CN,Suecia','BR,Romania,IN,CA,Sudao','BR,RU,IN,CN,Africa do Sul','Bolivia,RU,ID,CU,Somalia','BE,RO,IT,HR,CH'],a:2,e:'Brasil,Russia,India,China,AfricadoSul.',t:'Geopolitica'},
+{q:'Desenvolvimento sustentavel:',o:['Sem limite','Preservar sem produzir','Presente sem comprometer futuro','Proibir industria','Petroleo'],a:2,e:'Brundtland 1987.',t:'Geopolitica'},
+{q:'Aquecimento global:',o:['Reducao efeito estufa','Aumento GEEs','Eliminacao vapor','Menos radiacao','Sem urbanizacao'],a:1,e:'CO\u2082 e GEEs.',t:'Geopolitica'},
+{q:'Fato social (Durkheim):',o:['Individual','Externo e coercitivo','Politico','Racional','Moral'],a:1,e:'Exterior, geral, coercitivo.',t:'Sociologia'},
+{q:'Acao social (Weber):',o:['Sem sentido','So economia','Sentido do individuo','Revolucionaria','Coletiva'],a:2,e:'Orientada pelo sentido.',t:'Sociologia'},
+{q:'Mais-valia (Marx):',o:['Lucro natural','Valor extra apropriado','Imposto','Medieval','Moral'],a:1,e:'Valor produzido \u2212 salario.',t:'Sociologia'},
+{q:'Hobbes estado de natureza:',o:['Paz','Cooperacao','Inseguranca \u2192 poder forte','Estado desnecessario','Abolir propriedade'],a:2,e:'Guerra de todos \u2192 Leviata.',t:'Filosofia'},
+{q:'Rousseau soberania:',o:['Direito divino','Vontade geral','Mercado','Feudal','Censura'],a:1,e:'Soberania do povo.',t:'Filosofia'},
+{q:'Iluminismo:',o:['Igreja','Razao','Feudalismo','Escravidao','Teocracia'],a:1,e:'Sec XVIII: razao e ciencia.',t:'Filosofia'},
+],
+red:[
+{q:'Introducao deve:',o:['Dados aleatorios','Tese + tema','Repetir conclusao','Lista','Intervencao'],a:1,e:'Tema + tese.',t:'Estrutura'},
+{q:'Desenvolvimento: cada paragrafo:',o:['Mudar assunto','Argumento + tese','Repetir intro','Sem repertorio','Sem conectivos'],a:1,e:'Topico frasal + argumento.',t:'Estrutura'},
+{q:'Conectivo de oposicao:',o:['Portanto','Alem disso','Contudo','Porque','Assim'],a:2,e:'Adversativa.',t:'Coesao'},
+{q:'Conectivo de conclusao:',o:['Todavia','Entretanto','Logo','Embora','Enquanto'],a:2,e:'Conclusao logica.',t:'Coesao'},
+{q:'Tese mais clara:',o:['Tecnologia existe','Sociedade muda','Redes agravam ansiedade por comparacao','Usam celular','Mundo complexo'],a:2,e:'Sujeito+afirmacao+justificativa.',t:'Estrutura'},
+{q:'Repertorio valido:',o:['"Eu acho"','"Todo mundo sabe"','"Segundo IBGE..."','"Na minha opiniao"','"E obvio"'],a:2,e:'Dados oficiais.',t:'Repertorio'},
+{q:'Proposta de intervencao:',o:['Vaga','Ofensiva','Detalhada e viavel','Desconectada','Moralista'],a:2,e:'Agente+acao+meio+efeito.',t:'Estrutura'},
+{q:'Melhor norma culta:',o:['Haviam problemas','Fazem anos','Ha muitos problemas','Os dado mostra','As pessoa sofrem'],a:2,e:'Ha e impessoal.',t:'Norma culta'},
+{q:'Topico frasal:',o:['Encerrar','Ideia central do paragrafo','Substituir args','Evitar coesao','Repetir titulo'],a:1,e:'1a frase do paragrafo.',t:'Estrutura'},
+{q:'Conclusao eficiente:',o:['Debate novo','Copiar intro','Retomar tese + fechar','Abandonar','Eliminar args'],a:2,e:'Retomada+fechamento+proposta.',t:'Estrutura'},
+]};
+
+const FC={mat:[
+{f:'Area triangulo?',b:'(base\u00D7altura)/2.',p:'Geometria'},{f:'Area circulo?',b:'\u03C0r\u00B2.',p:'Geometria'},{f:'C circunferencia?',b:'2\u03C0r.',p:'Geometria'},{f:'V prisma?',b:'Area base\u00D7h.',p:'Geometria'},{f:'V cilindro?',b:'\u03C0r\u00B2h.',p:'Geometria'},{f:'V esfera?',b:'4\u03C0r\u00B3/3.',p:'Geometria'},
+{f:'Razao?',b:'Comparacao por quociente.',p:'Razoes'},{f:'Proporcao: propriedade?',b:'Extremos=meios.',p:'Razoes'},{f:'Porcentagem?',b:'Razao centesimal (\u00F7100).',p:'Razoes'},
+{f:'Funcao afim?',b:'f(x)=ax+b.',p:'Funcoes'},{f:'Coef. angular indica?',b:'Inclinacao da reta.',p:'Funcoes'},{f:'Zero da afim?',b:'x=\u2212b/a.',p:'Funcoes'},{f:'xv parabola?',b:'\u2212b/(2a).',p:'Funcoes'},{f:'yv parabola?',b:'\u2212\u0394/(4a).',p:'Funcoes'},{f:'Maximo quando?',b:'a<0.',p:'Funcoes'},{f:'Exponencial geral?',b:'a\u00B7b\u02E3.',p:'Funcoes'},{f:'log_b(x)=y \u2192',b:'b^y=x.',p:'Funcoes'},{f:'log(a\u00B7b)=',b:'log a+log b.',p:'Funcoes'},{f:'Bhaskara?',b:'(\u2212b\u00B1\u221A\u0394)/2a.',p:'Funcoes'},
+{f:'J simples?',b:'C\u00B7i\u00B7t.',p:'Juros'},{f:'M simples?',b:'C(1+it).',p:'Juros'},{f:'M composto?',b:'C(1+i)^t.',p:'Juros'},{f:'JC cresce como?',b:'Exponencial.',p:'Juros'},{f:'JS incide sobre?',b:'Capital inicial.',p:'Juros'},
+{f:'Combinacao?',b:'Ordem NAO importa.',p:'Prob'},{f:'Arranjo?',b:'Ordem importa.',p:'Prob'},{f:'C(n,p)?',b:'n!/[p!(n\u2212p)!].',p:'Prob'},{f:'P classica?',b:'Favoraveis/possiveis.',p:'Prob'},{f:'P(A\u2229B) indep?',b:'P(A)\u00B7P(B).',p:'Prob'},{f:'P(A\u222AB)?',b:'P(A)+P(B)\u2212P(A\u2229B).',p:'Prob'},
+{f:'a\u2099 PA?',b:'a\u2081+(n\u22121)r.',p:'PA/PG'},{f:'S\u2099 PA?',b:'n(a\u2081+a\u2099)/2.',p:'PA/PG'},{f:'a\u2099 PG?',b:'a\u2081\u00B7q^(n\u22121).',p:'PA/PG'},{f:'S\u2099 PG?',b:'a\u2081(q\u207F\u22121)/(q\u22121).',p:'PA/PG'},{f:'Razao PA?',b:'Diferenca constante.',p:'PA/PG'},
+{f:'sen \u03B8?',b:'CO/hip.',p:'Trig'},{f:'cos \u03B8?',b:'CA/hip.',p:'Trig'},{f:'tg \u03B8?',b:'CO/CA.',p:'Trig'},{f:'sen30\u00B0?',b:'1/2.',p:'Trig'},{f:'cos60\u00B0?',b:'1/2.',p:'Trig'},{f:'sen\u00B2+cos\u00B2?',b:'1.',p:'Trig'},
+{f:'I identidade?',b:'1 diagonal, 0 resto.',p:'Matrizes'},{f:'det 2\u00D72?',b:'ad\u2212bc.',p:'Matrizes'},{f:'I\u00B7A?',b:'A.',p:'Matrizes'},{f:'\u03A3 angulos pol. n?',b:'(n\u22122)\u00B7180\u00B0.',p:'Geometria'},
+],
+lin:[
+{f:'Compreensao \u00D7 interpretacao?',b:'Compreensao=dito. Interpretacao=inferido.',p:'Interp'},{f:'Ideia central?',b:'Mensagem principal.',p:'Interp'},{f:'Inferencia?',b:'Conclusao de pistas, nao explicita.',p:'Interp'},{f:'Erro classico interp?',b:'Responder c/ opiniao e nao c/ texto.',p:'Interp'},{f:'Titulo ajuda em?',b:'Antecipar tema e tom.',p:'Interp'},
+{f:'Crase quando?',b:'Prep "a"+art "a".',p:'Gram'},{f:'Proclise?',b:'Pronome ANTES verbo.',p:'Gram'},{f:'Enclise?',b:'Pronome DEPOIS verbo.',p:'Gram'},{f:'Concordancia dep. de?',b:'Nucleo do sujeito.',p:'Gram'},{f:'Haver=existir plural?',b:'NAO. Singular.',p:'Gram'},
+{f:'Metonimia?',b:'"Li Machado"=autor pela obra.',p:'Figuras'},{f:'Hiperbole?',b:'Exagero intencional.',p:'Figuras'},{f:'Prosopopeia?',b:'Humano \u2192 nao humano.',p:'Figuras'},{f:'Metafora?',b:'Comparacao sem "como".',p:'Figuras'},
+{f:'Machado \u2014 Realismo?',b:'Principal nome.',p:'Lit'},{f:'Memorias Postumas?',b:'Narrador defunto.',p:'Lit'},{f:'Os Sertoes?',b:'Euclides, 1902, Pre-mod.',p:'Lit'},{f:'Grande Sertao?',b:'Guimaraes Rosa, 3a geracao.',p:'Lit'},{f:'Lima Barreto?',b:'Periferia carioca.',p:'Lit'},{f:'Modernismo 22?',b:'Ruptura, coloquial, nacionalismo.',p:'Lit'},{f:'Oswald de Andrade?',b:'Humor critico, Modernismo.',p:'Lit'},{f:'Regencia assistir(=ver)?',b:'Assistir A algo.',p:'Gram'},
+],
+hum:[
+{f:'Estado Novo?',b:'Vargas 1937\u201345, CLT, DIP.',p:'Hist'},{f:'AI-5?',b:'1968, censura, hab. corpus suspenso.',p:'Hist'},{f:'Rev Russa?',b:'1917.',p:'Hist'},{f:'Const. Cidada?',b:'1988.',p:'Hist'},{f:'Golpe militar BR?',b:'1964, ate 1985.',p:'Hist'},{f:'Plano Marshall?',b:'EUA 1947, Europa.',p:'Hist'},{f:'Bipolaridade?',b:'EUA\u00D7URSS.',p:'Hist'},
+{f:'ONU?',b:'1945, paz e seguranca.',p:'Geo'},{f:'OTAN?',b:'1949, alianca militar.',p:'Geo'},{f:'BRICS?',b:'BR,RU,IN,CN,ZA.',p:'Geo'},{f:'Acordo Paris?',b:'2015, 1,5\u00B0C\u20132\u00B0C.',p:'Geo'},{f:'Globalizacao?',b:'Integracao mundial.',p:'Geo'},{f:'Biomas BR?',b:'Amazonia,Cerrado,Caatinga,M.Atlantica,Pampa,Pantanal.',p:'Geo'},{f:'Dev. sustentavel?',b:'Presente s/ comprometer futuro.',p:'Geo'},
+{f:'Fato social?',b:'Exterior, geral, coercitivo.',p:'Socio'},{f:'Acao social?',b:'Sentido pelo individuo.',p:'Socio'},{f:'Mais-valia?',b:'Valor produzido \u2212 salario.',p:'Socio'},{f:'Weber dominacao?',b:'Tradicional, carismatica, racional-legal.',p:'Socio'},
+{f:'Contratualistas?',b:'Hobbes, Locke, Rousseau.',p:'Filo'},{f:'Hobbes?',b:'Guerra todos, Leviata.',p:'Filo'},{f:'Locke?',b:'Vida, liberdade, propriedade.',p:'Filo'},{f:'Rousseau?',b:'Vontade geral.',p:'Filo'},{f:'Iluminismo?',b:'Razao, ciencia, liberdade.',p:'Filo'},{f:'Vontade geral?',b:'Base da soberania legitima.',p:'Filo'},
+],
+red:[
+{f:'Introducao?',b:'Tema+tese.',p:'Estr'},{f:'Desenvolvimento?',b:'Argumento+exemplo.',p:'Estr'},{f:'Conclusao?',b:'Retomar+proposta.',p:'Estr'},{f:'Tese?',b:'Ponto de vista central.',p:'Estr'},{f:'Topico frasal?',b:'1a frase: ideia central.',p:'Estr'},{f:'Proposta intervencao?',b:'Agente+acao+meio+efeito.',p:'Estr'},
+{f:'Oposicao?',b:'Contudo, entretanto, todavia.',p:'Coesao'},{f:'Conclusao?',b:'Logo, portanto, assim.',p:'Coesao'},{f:'Adicao?',b:'Alem disso, ademais.',p:'Coesao'},{f:'Causa?',b:'Porque, pois, visto que.',p:'Coesao'},
+{f:'Repertorio?',b:'Dados, citacoes, fatos.',p:'Rep'},{f:'Pensadores?',b:'Bauman, Arendt, Milton Santos.',p:'Rep'},
+]};
+
+const TR=[
+{t:'IA e mercado de trabalho',j:'Automacao e etica.',a:['Automacao substitui funcoes','IA amplia desigualdades','Algoritmos exigem regulacao'],r:'Forum Economico \u00B7 Bauman \u00B7 LGPD'},
+{t:'Mudancas climaticas',j:'Desmatamento caiu em provas.',a:['Paises pobres sofrem mais','Transicao energetica justa','Acordo de Paris'],r:'IPCC \u00B7 Milton Santos'},
+{t:'Privacidade e dados digitais',j:'LGPD e IA.',a:['Empresas monetizam dados','LGPD garante transparencia','Equilibrio inovacao \u00D7 direitos'],r:'Zuboff \u00B7 Cambridge Analytica'},
+{t:'Democracia e polarizacao',j:'Filosofia politica.',a:['Algoritmos criam bolhas','Fake news','Educacao midiatica'],r:'Byung-Chul Han \u00B7 Arendt'},
+{t:'Economia do cuidado',j:'Genero pos-pandemia.',a:['Trabalho feminino nao pago','Creches geram emprego','Licenca parental'],r:'ONU Mulheres \u00B7 Beauvoir'},
+{t:'Saude mental e redes',j:'Ansiedade juvenil.',a:['Redes geram ansiedade','Estimulos reduzem atencao','Educacao emocional'],r:'OMS \u00B7 Byung-Chul Han'},
+{t:'Microplasticos',j:'Caiu em 2019-2020.',a:['Contaminam cadeia alimentar','Politicas de reciclagem','Economia circular'],r:'WWF \u00B7 Rachel Carson'},
+{t:'Estetica corporal e redes',j:'Prova 2025.',a:['Padroes irreais','Transtornos alimentares','Educacao critica'],r:'OMS \u00B7 Guy Debord'},
+{t:'Vacinacao e negacionismo',j:'Pos-pandemia.',a:['Vacinas salvam milhoes','Desinformacao','Solidariedade'],r:'Popper \u00B7 OMS'},
+{t:'Mobilidade urbana',j:'Geografia e sociologia.',a:['Transporte desigual','Solucoes sustentaveis','Planejamento inclusivo'],r:'Lefebvre \u00B7 IBGE'},
+{t:'Bioetica e CRISPR',j:'Limites da ciencia.',a:['Prevenir doencas','Acesso desigual','Regulacao global'],r:'Hans Jonas \u00B7 UNESCO'},
+{t:'Veiculos eletricos',j:'Sustentabilidade.',a:['Reduzem emissoes','Mineracao de litio','Transicao justa'],r:'Acordo Paris \u00B7 AIE'},
+{t:'Soberania alimentar',j:'Seguranca alimentar.',a:['Dependencia importacoes','Agricultura sustentavel','Movimentos campesinos'],r:'FAO \u00B7 David Harvey'},
+{t:'Empreendedorismo social',j:'Negocios e sociedade.',a:['Lucro+missao social','Inclui vulneraveis','Colaboracao tri-setorial'],r:'Yunus \u00B7 ODS'},
+{t:'Ciberseguranca',j:'Digitalizacao.',a:['Falta educacao digital','Legislacoes desatualizadas','Cooperacao internacional'],r:'LGPD \u00B7 Snowden'},
+{t:'Filosofia na formacao cidada',j:'Curriculo escolar.',a:['Pensamento critico','Questionar injusticas','Direitos'],r:'Paulo Freire \u00B7 UNESCO'},
+{t:'Identidade de genero',j:'Sociologia e etica.',a:['Marginalizacao','Educacao diversidade','Legislacoes inclusivas'],r:'Judith Butler \u00B7 STF'},
+{t:'Industria cultural',j:'Vestibulares de elite.',a:['Arte questiona historia','Setor gera empregos','Homogenizacao'],r:'Adorno \u00B7 Lei Rouanet'},
+{t:'Etica no esporte',j:'Multidisciplinar.',a:['Pressao \u2192 doping','Testes e educacao','Valores antieticos'],r:'WADA \u00B7 Coubertin'},
+{t:'Dependencia tecnologica',j:'Provavel 2026.',a:['Estimulos reduzem concentracao','Retencao compulsiva','Educacao digital'],r:'Nicholas Carr \u00B7 Han'},
+];
+
+// ── PLAN ──
+function gP(){const td=new Date();td.setHours(0,0,0,0);const ex=new Date('2026-06-07');ex.setHours(0,0,0,0);const p=[];
+const bl=[{f:'mat',s:'Funcoes 1o e 2o grau',x:'Flashcards'},{f:'mat',s:'PA e PG',x:'10 questoes'},{f:'hum',s:'Era Vargas',x:'Flashcards'},{f:'mat',s:'Porcentagem e juros',x:'Exercicios'},{f:'lin',s:'Interpretacao + Modernismo',x:'1 paragrafo redacao'},{f:'lin',s:'Machado \u2014 Dom Casmurro',x:'Flashcards obras'},{f:'hum',s:'2a Guerra e Guerra Fria',x:'Mapa mental'},{f:'mat',s:'Probabilidade',x:'10 questoes'},{f:'lin',s:'Figuras + gramatica',x:'Exercicios'},{f:'red',s:'Redacao: IA',x:'45min'},{f:'mat',s:'Exp e log',x:'Revisao PA/PG'},{f:'hum',s:'Geopolitica',x:'Noticias'},{f:'mat',s:'Geometria plana',x:'Exercicios'},{f:'lin',s:'Drummond, G. Rosa',x:'Analise'},{f:'red',s:'Redacao: desigualdade',x:'Conectivos'},{f:'hum',s:'Meio ambiente',x:'Mapa mental'},{f:'mat',s:'Trigonometria',x:'Simulado'},{f:'lin',s:'Realismo',x:'Crase'},{f:'hum',s:'Sociologia',x:'Flashcards'},{f:'mat',s:'Geom. espacial',x:'Revisao'},{f:'mat',s:'Matrizes',x:'Simulado'},{f:'hum',s:'Brasil contemporaneo',x:'Artigos'},{f:'lin',s:'Estrutura redacao',x:'Rev. Lit'},{f:'mat',s:'Revisao geral',x:'Prob+Comb'},{f:'red',s:'Redacao: saude mental',x:'Auto-avaliacao'},{f:'hum',s:'Revisao Humanas',x:'Simulado'},{f:'mat',s:'Simulado 15q',x:'Revisao erros'},{f:'lin',s:'Simulado Linguagens',x:'Rev. Lit'},{f:'red',s:'Redacao final',x:'Repertorios'},{f:'mat',s:'Revisao leve',x:'Descanse!'}];
+let si=0,d=new Date(td);while(d<=ex&&si<bl.length){const dw=d.getDay();const ie=d.getTime()===ex.getTime();const k=K(d);
+if(ie)p.push({k,E:1,d:new Date(d)});else if(dw===0||dw===6)p.push({k,R:1,d:new Date(d)});
+else{const b=bl[si];const s=SB.find(x=>x.id===b.f);p.push({k,d:new Date(d),dy:si+1,f:b.f,fn:s.n,fc:s.c,s:b.s,x:b.x});si++;}
+d.setDate(d.getDate()+1);}return p;}
+const PL=gP();
+
+// ── STATE ──
+let S={},cK=T(),cI=null,qM='q';
+const HB=['Leitura do conteudo','Revisao e anotacoes','Exercicios / questoes','Flashcards'];
+function T(){return K(new Date());}
+function D(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);}
+function K(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function A(k,n){const d=D(k);d.setDate(d.getDate()+n);return K(d);}
+function F(k){const d=D(k);return ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'][d.getDay()]+', '+d.getDate()+' '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][d.getMonth()];}
+function sJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lJ(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
+function gD(k){if(!S[k]){S[k]={};SB.forEach(s=>{S[k][s.id]={};HB.forEach((_,i)=>{S[k][s.id][i]=false});});}return S[k];}
+
+// ── XP SYSTEM ──
+const LEVELS=[0,50,120,220,350,520,740,1020,1380,1840,2420,3140,4000,5020,6200,7600,9200,11000,13200,15800,19000];
+function getXP(){return lJ('ic5xp')||{xp:0,lvl:1};}
+function setXP(data){sJ('ic5xp',data);}
+function addXP(pts,el){
+  const data=getXP();
+  const oldLvl=data.lvl;
+  data.xp+=pts;
+  while(data.lvl<LEVELS.length && data.xp>=LEVELS[data.lvl]) data.lvl++;
+  setXP(data);
+  showXPFloat(pts,el);
+  if(data.lvl>oldLvl) showLevelUp(data.lvl);
+  renderXP();
+}
+function showXPFloat(pts,el){
+  const f=document.createElement('div');
+  f.className='xp-float';
+  f.textContent='+'+pts+' XP';
+  const r=el?el.getBoundingClientRect():{top:window.innerHeight/2,left:window.innerWidth/2};
+  f.style.top=r.top+'px';
+  f.style.left=r.left+'px';
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),900);
+}
+function showLevelUp(lvl){
+  const el=document.getElementById('lvlUp');
+  el.style.display='flex';
+  el.className='level-up';
+  el.innerHTML='<div class="level-up-card"><div style="font-size:48px;margin-bottom:8px">\u2B50</div><div style="font-size:24px;font-weight:800;margin-bottom:4px">Level '+lvl+'!</div><div style="font-size:14px;opacity:.9">Parabens, Carol! Continue assim!</div><button onclick="document.getElementById(\'lvlUp\').style.display=\'none\'" style="margin-top:16px;padding:12px 32px;border-radius:12px;border:none;background:rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(8px)">Continuar</button></div>';
+}
+function renderXP(){
+  const data=getXP();
+  const currReq=LEVELS[data.lvl-1]||0;
+  const nextReq=LEVELS[data.lvl]||LEVELS[LEVELS.length-1];
+  const pct=Math.min(100,Math.round((data.xp-currReq)/(nextReq-currReq)*100));
+  const titles=['Novata','Iniciante','Estudante','Focada','Dedicada','Guerreira','Ninja','Mestra','Lenda','Pro','Expert','Genial','Imbativel','Fenomenal','Insper\u00E1vel','Insperiana','Rainha','Deusa','Suprema','Imortal','Transcendente'];
+  const title=titles[Math.min(data.lvl-1,titles.length-1)];
+  document.getElementById('xpCard').innerHTML=
+    '<div class="xp-top"><div class="xp-lvl"><div class="xp-badge">'+data.lvl+'</div><div class="xp-info">'+title+'<small>Level '+data.lvl+'</small></div></div><div class="xp-pts">'+data.xp+' XP</div></div>'+
+    '<div class="xp-bar"><div class="xp-fill" style="width:'+pct+'%"></div></div>';
+}
+
+// ── STREAK ──
+function getStreak(){
+  let s=0,k=T();
+  for(let i=0;i<365;i++){
+    if(tD(k)>0) s++;
+    else if(i>0) break;
+    k=A(k,-1);
+  }
+  return s;
+}
+function renderStreak(){
+  const s=getStreak();
+  const el=document.getElementById('streakCard');
+  if(s>=2){
+    el.style.display='flex';
+    el.innerHTML='<div class="streak-fire">\u{1F525}</div><div class="streak-info"><div class="streak-num">'+s+' dias seguidos!</div><div class="streak-lbl">Sequencia de estudos \u2014 nao quebre!</div></div>';
+  } else {
+    el.style.display='none';
+  }
+}
+
+function tg(k,si,i,el){
+  const was=gD(k)[si][i];
+  gD(k)[si][i]=!was;
+  sJ('ic5',S);
+  if(!was) addXP(5,el);
+  rH();
+}
+function cD(k,si){return Object.values(gD(k)[si]||{}).filter(Boolean).length;}
+function tD(k){return SB.reduce((a,s)=>a+cD(k,s.id),0);}
+function gQSt(){return lJ('ic5q')||{mat:{c:0,t:0},lin:{c:0,t:0},hum:{c:0,t:0},red:{c:0,t:0}};}
+function sQSt(si,ok){const s=gQSt();s[si].t++;if(ok)s[si].c++;sJ('ic5q',s);}
+
+// SRS
+function iS(){let s=lJ('ic5s');if(!s){s={};Object.keys(FC).forEach(si=>{s[si]={};FC[si].forEach((_,i)=>{s[si][i]={v:0,e:2.5,n:T(),r:0};});});sJ('ic5s',s);}
+Object.keys(FC).forEach(si=>{if(!s[si])s[si]={};FC[si].forEach((_,i)=>{if(!s[si][i])s[si][i]={v:0,e:2.5,n:T(),r:0};});});return s;}
+function uS(si,i,ok){const s=iS();const c=s[si][i];if(ok){c.r++;if(c.r===1)c.v=1;else if(c.r===2)c.v=3;else c.v=Math.round(c.v*c.e);c.e=Math.max(1.3,c.e+.1);}else{c.r=0;c.v=0;c.e=Math.max(1.3,c.e-.2);}const d=new Date();d.setDate(d.getDate()+c.v);c.n=K(d);s[si][i]=c;sJ('ic5s',s);}
+function gDu(si){const s=iS();const t=T();return Object.keys(s[si]).filter(i=>s[si][i].n<=t).map(Number);}
+function gCi(si,i){const s=iS();return s[si]?.[i]||{v:0,r:0};}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2000);
+}
+
+// ── COUNTDOWN ──
+function tk2(){const df=ED-new Date();if(df<=0){document.getElementById('cd-d').textContent='0';document.getElementById('cd-h').textContent='0';document.getElementById('cd-m').textContent='0';return;}document.getElementById('cd-d').textContent=Math.floor(df/864e5);document.getElementById('cd-h').textContent=Math.floor((df%864e5)/36e5);document.getElementById('cd-m').textContent=Math.floor((df%36e5)/6e4);}
+const PH=['Cada habito = 1 passo. Vai, Carol!','Consistencia supera talento.','Investindo no futuro!','Insper espera por voce!','Um dia de cada vez!','Foco 7 de junho','Mat+Ling+Hum = sonho'];
+function sM(k){const t=tD(k);let m=PH[Math.floor(Date.now()/36e5)%PH.length];if(t===16)m='Perfeita! Todos concluidos!';else if(t>0)m=t+'/16 habitos. Continue!';document.getElementById('mv').textContent=m;}
+
+// ── HOME ──
+function rH(){document.getElementById('dlb').textContent=F(cK);sM(cK);renderXP();renderStreak();const c=document.getElementById('sc');c.innerHTML='';
+SB.forEach(s=>{const dn=cD(cK,s.id);const p=Math.round(dn/4*100);
+c.innerHTML+='<div class="sj" id="sj-'+s.id+'"><div class="sh" onclick="document.getElementById(\'sj-'+s.id+'\').classList.toggle(\'o\')"><div class="sl"><div class="sd" style="background:'+s.c+'"></div><div><div class="sn">'+s.emoji+' '+s.n+'</div><div class="sp">'+dn+'/4 \u2022 '+s.w+'</div></div></div><span class="sv">\u25BC</span></div><div class="sb2"><div class="tt2" style="margin-top:8px">Habitos de hoje</div>'+HB.map(function(h,i){const on=gD(cK)[s.id][i];return '<div class="hb" onclick="tg(\''+cK+'\',\''+s.id+'\','+i+',this)"><div class="ck'+(on?' on':'')+'"></div><span class="ht'+(on?' d':'')+'">'+(on?'\u2705 ':'')+h+'</span></div>'}).join('')+'<div class="pw"><div class="pb" style="width:'+p+'%;background:'+s.c+'"></div></div></div></div>';});}
+
+function chD(n){const nk=A(cK,n);if(n>0&&nk>T())return;cK=nk;rH();}
+function goT(){cK=T();rH();}
+
+// ── QUIZ PAGE ──
+function sQM(m){qM=m;document.querySelectorAll('.mtb').forEach(function(t){t.classList.remove('a')});document.getElementById(m==='q'?'mq':'mf').classList.add('a');rQP();}
+function rQP(){const el=document.getElementById('qmc');if(qM==='q')rQL(el);else rFL(el);}
+function gTp(si){return[...new Set((QS[si]||[]).map(function(q){return q.t}).filter(Boolean))];}
+function rQL(el){const st=gQSt();let h='<div class="cd"><div class="ct">Questoes estilo Insper</div><p style="font-size:13px;color:var(--text2);margin-bottom:12px">60+ questoes baseadas em provas reais (2019-2020) e no perfil da banca.</p></div>';
+SB.forEach(function(s){const qs=QS[s.id]||[];const ss=st[s.id];const p=ss.t>0?Math.round(ss.c/ss.t*100):0;const tp=gTp(s.id);
+h+='<div class="di" style="flex-direction:column;align-items:stretch;cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="dil"><div class="dic" style="background:'+s.c+'22;color:'+s.c+'">'+s.emoji+'</div><div><div class="din">'+s.n+'</div><div class="dct">'+qs.length+'q \u2022 '+(ss.t>0?p+'%':'\u2014')+'</div></div></div></div><div class="tpc"><button class="tp s" onclick="sQ(\''+s.id+'\',\'all\')">Todas ('+qs.length+')</button>'+tp.map(function(t){return '<button class="tp" onclick="sQ(\''+s.id+'\',\''+t+'\')">'+t+' ('+qs.filter(function(q){return q.t===t}).length+')</button>'}).join('')+'</div></div>';});
+el.innerHTML=h;}
+function rFL(el){const ts={1:'mat',2:'lin',3:'hum',4:'mat',5:'red'}[new Date().getDay()]||null;
+let h='<div class="cd"><div class="ct">Flashcards \u2014 Ebbinghaus</div><p style="font-size:13px;color:var(--text2);margin-bottom:8px"><strong>Curva do esquecimento:</strong> cards errados aparecem mais. Acertados somem gradualmente (1d\u21923d\u21927d\u219214d\u219230d+).</p>';
+if(ts){const sn=SB.find(function(x){return x.id===ts});h+='<div class="tip bl" style="margin-top:8px"><span class="ti">\u{1F4C5}</span><div class="tx">Hoje e dia de <strong>'+sn.n+'</strong>!</div></div>';}
+h+='</div>';const or=ts?[ts,...Object.keys(FC).filter(function(k){return k!==ts})]:Object.keys(FC);
+or.forEach(function(si){const s=SB.find(function(x){return x.id===si});const cs=FC[si];const du=gDu(si);const iT=si===ts;
+h+='<div class="di" onclick="sF(\''+si+'\')" style="'+(iT?'border:2px solid var(--pri)':'')+'"><div class="dil"><div class="dic" style="background:'+s.c+'22;color:'+s.c+'">\u{1F0CF}</div><div><div class="din">'+s.n+(iT?' <span class="srb srr">HOJE</span>':'')+'</div><div class="dct">'+cs.length+' cards \u2022 <span style="color:'+(du.length?'var(--gold)':'var(--green)')+'">'+du.length+' revisar</span> \u2022 '+(cs.length-du.length)+' ok</div></div></div><span style="color:var(--text3)">\u2192</span></div>';});
+el.innerHTML=h;}
+
+// ── QUIZ ENGINE ──
+let QZ={};
+function sQ(si,tp){let qs=QS[si]||[];if(tp!=='all')qs=qs.filter(function(q){return q.t===tp});const sh=[...qs].sort(function(){return Math.random()-.5}).slice(0,10);if(!sh.length)return;QZ={si:si,qs:sh,c:0,sc:0,an:[]};shQ();}
+function shQ(){const si=QZ.si,qs=QZ.qs,c=QZ.c,an=QZ.an;if(c>=qs.length){shQR();return;}
+const s=SB.find(function(x){return x.id===si});const q=qs[c];const ov=document.getElementById('qov');ov.style.display='flex';ov.className='qo';
+const dt=qs.map(function(_,i){let cl='dt';if(i<c)cl+=an[i]?' gd':' bd';if(i===c)cl+=' cu';return '<div class="'+cl+'"></div>'}).join('');
+const yl=q.y?' \u2022 '+q.y:'';
+ov.innerHTML='<div class="qc"><button class="qx" onclick="cQz()">\u00D7</button><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap"><div class="sd" style="background:'+s.c+'"></div><span style="font-size:12px;font-weight:600;color:'+s.c+'">'+s.n+'</span>'+(q.t?'<span class="it im">'+q.t+'</span>':'')+'<span style="font-size:11px;color:var(--text3);margin-left:auto">'+(c+1)+'/'+qs.length+yl+'</span></div><div class="qp">'+dt+'</div><div class="qq">'+q.q+'</div><div id="qo2">'+q.o.map(function(o,i){return '<button class="qop" onclick="aQz('+i+')" id="qo'+i+'">'+'ABCDE'[i]+') '+o+'</button>'}).join('')+'</div><div class="qe" id="qe2">'+q.e+'</div><button class="qb pr" id="qn2" style="display:none" onclick="nQz()">Proxima \u2192</button></div>';}
+function aQz(i){const q=QZ.qs[QZ.c];const ok=i===q.a;QZ.an.push(ok);if(ok)QZ.sc++;sQSt(QZ.si,ok);
+if(ok) addXP(10,document.getElementById('qo'+i));
+document.querySelectorAll('.qop').forEach(function(b){b.style.pointerEvents='none'});
+document.getElementById('qo'+i).classList.add(ok?'ok':'er');if(!ok)document.getElementById('qo'+q.a).classList.add('rv');
+document.getElementById('qe2').style.display='block';document.getElementById('qn2').style.display='block';}
+function nQz(){QZ.c++;shQ();}
+function shQR(){const si=QZ.si,qs=QZ.qs,sc=QZ.sc;const p=Math.round(sc/qs.length*100);const cl=p>=70?'g':p>=40?'y':'r';
+const bonus=p>=70?50:p>=40?20:5;addXP(bonus,null);
+document.getElementById('qov').innerHTML='<div class="qc" style="text-align:center"><button class="qx" onclick="cQz()">\u00D7</button><h3 style="margin:16px 0 4px;color:var(--text)">Resultado</h3><div class="rc '+cl+'">'+p+'%<small>'+sc+'/'+qs.length+'</small></div><p style="font-size:14px;color:var(--text2);margin-bottom:4px">'+(p>=70?'Muito bem, Carol!':p>=40?'Bom progresso!':'Revise e tente de novo')+'</p><p style="font-size:12px;color:var(--gold);margin-bottom:16px">+'+bonus+' XP bonus!</p><button class="qb pr" onclick="sQ(\''+si+'\',\'all\')">Refazer</button><button class="qb sc2" onclick="cQz()" style="margin-top:8px">Voltar</button></div>';}
+function cQz(){document.getElementById('qov').style.display='none';}
+
+// ── FLASHCARD ENGINE ──
+let FZ={};
+function sF(si){let du=gDu(si).map(function(i){return Object.assign({i:i},FC[si][i])});du.sort(function(){return Math.random()-.5});
+if(!du.length){showToast('Todos dominados! Volte amanha');return;}
+du=du.slice(0,20);FZ={si:si,cs:du,c:0,ok:0,bd:0,wp:[]};shF();}
+function shF(){const si=FZ.si,cs=FZ.cs,c=FZ.c,ok=FZ.ok,bd=FZ.bd,wp=FZ.wp;if(c>=cs.length){if(wp.length){FZ.cs=wp.sort(function(){return Math.random()-.5});FZ.c=0;FZ.wp=[];shF();return;}shFR();return;}
+const s=SB.find(function(x){return x.id===si});const cd2=cs[c];const inf=gCi(si,cd2.i);
+let sl='Novo',sc2='srn';if(inf.r>=3){sl='Dominado';sc2='srm';}else if(inf.r>0){sl='Revisao';sc2='srr';}
+const ov=document.getElementById('qov');ov.style.display='flex';ov.className='qo';
+ov.innerHTML='<div class="qc"><button class="qx" onclick="cQz()">\u00D7</button><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div class="sd" style="background:'+s.c+'"></div><span style="font-size:12px;font-weight:600;color:'+s.c+'">'+s.n+'</span><span class="srb '+sc2+'">'+sl+'</span></div><div class="fcn">'+(c+1)+'/'+cs.length+' \u2022 \u2705'+ok+' \u274C'+bd+(wp.length?' \u2022 \u{1F504}'+wp.length:'')+'</div><div class="fc" id="fcf" onclick="document.getElementById(\'fcf\').classList.toggle(\'fl\')"><div class="fi"><div class="ff ffr">'+cd2.f+'</div><div class="ff fbk">'+cd2.b+'</div></div></div><p style="font-size:12px;color:var(--text3);text-align:center;margin-bottom:8px">Toque para virar</p><div class="fbs"><button class="fw" onclick="fA(0)">\u274C Errei</button><button class="fr" onclick="fA(1)">\u2705 Acertei</button></div></div>';}
+function fA(ok){const cd2=FZ.cs[FZ.c];uS(FZ.si,cd2.i,!!ok);if(ok){FZ.ok++;addXP(3,null);}else{FZ.bd++;FZ.wp.push(cd2);}FZ.c++;shF();}
+function shFR(){const si=FZ.si,ok=FZ.ok,bd=FZ.bd;const t=ok+bd;const p=t?Math.round(ok/t*100):0;const cl=p>=70?'g':p>=40?'y':'r';
+const bonus=p>=80?30:p>=50?15:5;addXP(bonus,null);
+document.getElementById('qov').innerHTML='<div class="qc" style="text-align:center"><button class="qx" onclick="cQz()">\u00D7</button><h3 style="margin:16px 0 4px;color:var(--text)">Sessao Concluida!</h3><div class="rc '+cl+'">'+p+'%<small>'+ok+'/'+t+'</small></div><p style="font-size:14px;color:var(--text2);margin-bottom:4px">'+(p>=80?'Excelente!':p>=50?'Bom! Cards errados voltarao':'Continue!')+'</p><p style="font-size:12px;color:var(--gold);margin-bottom:8px">+'+bonus+' XP bonus!</p><p style="font-size:12px;color:var(--text3);margin-bottom:16px">Intervalos Ebbinghaus: 1d\u21923d\u21927d\u219214d\u219230d+</p><button class="qb pr" onclick="sF(\''+si+'\')">Outra sessao</button><button class="qb sc2" onclick="cQz()" style="margin-top:8px">Voltar</button></div>';}
+
+// ── PLAN ──
+function rP(){const td2=new Date();td2.setHours(0,0,0,0);const sd=new Date(td2);sd.setDate(sd.getDate()-sd.getDay());
+const wg=document.getElementById('wgr');wg.innerHTML='';const lb=['D','S','T','Q','Q','S','S'];
+for(let i=0;i<28;i++){const d=new Date(sd);d.setDate(d.getDate()+i);const k=K(d);const iT=d.getTime()===td2.getTime();const iE=k==='2026-06-07';const p=PL.find(function(x){return x.k===k});
+let cl='wd rs';if(iE)cl='wd ex';else if(p&&!p.R){cl=tD(k)>0?'wd dn2':'wd st2';}if(iT)cl+=' td';
+wg.innerHTML+='<div class="'+cl+'"><div class="wn">'+d.getDate()+'</div><div class="wl">'+lb[d.getDay()]+'</div></div>';}
+const pl=document.getElementById('pl');pl.innerHTML='';
+PL.filter(function(p){return !p.R&&!p.E}).forEach(function(p){const dn=tD(p.k);const iT=p.k===T();
+pl.innerHTML+='<div class="pdy'+(iT?' o':'')+'"><div class="phd" onclick="this.parentElement.classList.toggle(\'o\')"><div class="pnm" style="background:'+p.fc+'22;color:'+p.fc+'">'+p.dy+'</div><div style="flex:1"><div class="pdt">'+F(p.k)+(iT?' <span style="color:var(--pri);font-size:11px">(hoje)</span>':'')+'</div><div class="pm">'+p.fn+' \u2022 '+(dn>0?dn+' habitos':'\u2014')+'</div></div><span style="color:var(--text3);font-size:12px">\u25BC</span></div><div class="pbd"><div class="pi"><div class="pdd" style="background:'+p.fc+'"></div><div><strong>'+p.fn+':</strong> '+p.s+'</div></div><div class="pi"><div class="pdd" style="background:var(--text3)"></div><div><strong>Extra:</strong> '+p.x+'</div></div></div></div>';});
+pl.innerHTML+='<div class="pdy" style="border:2px solid var(--gold)"><div class="phd"><div class="pnm" style="background:rgba(245,158,11,.15);color:var(--gold);font-size:10px">\u2605</div><div><div class="pdt">Dom, 7 jun \u2014 DIA DA PROVA</div><div class="pm">Insper 2026.2 \u2014 13h</div></div></div></div>';}
+
+// ── PROGRESS ──
+function cStr(si){let s=0,k=T();for(let i=0;i<90;i++){if(cD(k,si)>0)s++;else if(i>0) break;k=A(k,-1);}return s;}
+function rPr(){const tDy=PL.filter(function(p){return !p.R&&!p.E}).length;const dDy=PL.filter(function(p){return !p.R&&!p.E&&tD(p.k)>0}).length;
+const data=getXP();
+document.getElementById('stg').innerHTML='<div class="sta"><div class="stN">'+dDy+'</div><div class="stL">dias estudados</div></div><div class="sta"><div class="stN">'+(tDy-dDy)+'</div><div class="stL">dias restantes</div></div><div class="sta"><div class="stN">'+data.lvl+'</div><div class="stL">level atual</div></div><div class="sta"><div class="stN">'+data.xp+'</div><div class="stL">XP total</div></div>';
+const qs=gQSt();let qh='<div class="ct">Questoes</div>';
+SB.forEach(function(s){const st=qs[s.id];const p=st.t>0?Math.round(st.c/st.t*100):0;
+qh+='<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px"><div class="sd" style="background:'+s.c+'"></div><span style="font-size:13px">'+s.n+'</span></div><div style="text-align:right"><span style="font-size:16px;font-weight:700;color:'+(p>=60?'var(--green)':'var(--text)')+'">'+((st.t>0)?p+'%':'\u2014')+'</span><div style="font-size:10px;color:var(--text2)">'+st.c+'/'+st.t+'</div></div></div>';});
+qh+='<div class="ct" style="margin-top:16px">Flashcards SRS</div>';
+Object.keys(FC).forEach(function(si){const s=SB.find(function(x){return x.id===si});const du=gDu(si);const tot=FC[si].length;
+qh+='<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px"><div class="sd" style="background:'+s.c+'"></div><span style="font-size:13px">'+s.n+'</span></div><div style="text-align:right"><span style="font-size:14px;font-weight:600;color:var(--green)">'+(tot-du.length)+'/'+tot+'</span><div style="font-size:10px;color:var(--text2)">'+du.length+' revisar</div></div></div>';});
+document.getElementById('qsc').innerHTML=qh;
+const d14=[];for(let i=13;i>=0;i--)d14.push(A(T(),-i));
+const lb2=d14.map(function(k){const d=D(k);return d.getDate()+'/'+(d.getMonth()+1);});
+const ds=SB.map(function(s){return{label:s.n,data:d14.map(function(k){return cD(k,s.id)}),backgroundColor:s.c+'CC',borderRadius:3,borderSkipped:false}});
+if(cI)cI.destroy();
+Chart.defaults.color='#9CA3C0';
+cI=new Chart(document.getElementById('pC'),{type:'bar',data:{labels:lb2,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:false,color:'rgba(255,255,255,.05)'},ticks:{color:'#6B7199',font:{size:9},maxRotation:45}},y:{stacked:true,beginAtZero:true,max:16,grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#6B7199',font:{size:10},stepSize:4}}}}});
+const sr=document.getElementById('sk');sr.innerHTML='';
+SB.forEach(function(s){const st=cStr(s.id);sr.innerHTML+='<div class="ss"><div style="display:flex;align-items:center;gap:10px"><div class="sd" style="background:'+s.c+'"></div><span style="font-size:13px">'+s.n+'</span></div><div style="text-align:right"><div style="font-size:18px;font-weight:700;color:var(--pri)">'+st+'</div><div style="font-size:10px;color:var(--text2)">dias seguidos</div></div></div>';});}
+
+// ── CONTENT ──
+function rC(){const cl=document.getElementById('cL');cl.innerHTML='';
+Object.keys(CT).forEach(function(si){const s=SB.find(function(x){return x.id===si});let h='<div class="cd"><div class="ct" style="color:'+s.c+'">'+s.emoji+' '+s.n+' \u2014 '+s.w+'</div>';
+CT[si].forEach(function(t){const ic=t.i==='alto'?'Alta':t.i==='medio'?'Media':'Baixa';const icC=t.i==='alto'?'ih':t.i==='medio'?'im':'il';
+h+='<div style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="font-size:14px;font-weight:600">'+t.n+' <span class="it '+icC+'">'+ic+'</span></div><div style="font-size:11px;color:var(--text2);margin-top:2px">Frequencia: '+t.f+'</div>';
+if(t.l&&t.l.length){h+='<div style="margin-top:6px">';t.l.forEach(function(l){h+='<a href="'+l.u+'" target="_blank" class="lb">'+l.t+'</a>';});h+='</div>';}h+='</div>';});
+h+='</div>';cl.innerHTML+=h;});
+const rt=document.getElementById('rT');let rh='<div class="cd"><div class="ct">20 Temas de Redacao 2026</div><p style="font-size:12px;color:var(--text2);margin-bottom:12px">Alta probabilidade no Insper baseado em perfil da banca.</p>';
+TR.forEach(function(tema,i){rh+='<div class="acc" id="tm'+i+'"><div class="ach" onclick="document.getElementById(\'tm'+i+'\').classList.toggle(\'o\')"><span>'+tema.t+'</span><span class="acv">\u25BC</span></div><div class="acb"><p style="margin:8px 0;color:var(--text3);font-size:12px">'+tema.j+'</p><p style="font-weight:600;font-size:12px;margin-bottom:4px;color:var(--text)">Argumentos:</p><ul style="padding-left:20px;font-size:12px;margin-bottom:8px">'+tema.a.map(function(a){return '<li style="margin-bottom:2px">'+a+'</li>'}).join('')+'</ul><p style="font-size:11px;color:var(--text3)"><strong>Repertorio:</strong> '+tema.r+'</p></div></div>';});
+rh+='</div>';rt.innerHTML=rh;}
+
+// ── NAV ──
+function sP(n){document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('a')});document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('a')});
+document.getElementById('p-'+n).classList.add('a');document.getElementById('n-'+n).classList.add('a');
+if(n==='plan')rP();if(n==='prog')rPr();if(n==='cont')rC();if(n==='quiz')rQP();window.scrollTo(0,0);}
+
+// ── INIT ──
+const ld=lJ('ic5');if(ld)S=ld;iS();tk2();setInterval(tk2,3e4);rH();
+</script>
+</body>
+</html>
